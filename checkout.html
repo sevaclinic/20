@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><title>Checkout</title><meta content="width=device-width,initial-scale=1" name="viewport"/><link href="styles.css" rel="stylesheet"/></head><body>
+<header><nav><a href="index.html">Home</a> | <a href="products.html">Products</a></nav></header>
+<main>
+<h1>Checkout</h1>
+<div id="checkout-items"></div>
+<h3>Total: <span id="checkout-total">₹0</span></h3>
+<button id="pay-upi">Pay with UPI</button>
+</main>
+<script>
+function renderCheckout(){
+    const c = JSON.parse(localStorage.getItem('cart')||'[]');
+    const container = document.getElementById('checkout-items');
+    container.innerHTML=''; let total=0;
+    c.forEach(i=>{ const el=document.createElement('div'); el.innerHTML=`<strong>${i.title}</strong> (${i.size}) x ${i.qty} - ₹${i.price}`; container.appendChild(el); total+=Number(i.price)*Number(i.qty); });
+    document.getElementById('checkout-total').textContent = '₹'+total;
+    document.getElementById('pay-upi').onclick = function(){ if(total==0){ alert('Cart empty'); return;} const url = 'https://www.upi.me/pay?pa=7980661227@ptsbi&am='+total; window.location.href = url; }
+}
+document.addEventListener('DOMContentLoaded', renderCheckout);
+</script>
+</body></html>
